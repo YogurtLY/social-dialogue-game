@@ -1,0 +1,15 @@
+<view class="page-shell">
+  <view class="card">
+    <view class="kicker">你的称号</view>
+    <view class="title" style="font-size: 52rpx;">{{title}}</view>
+    <view class="subtitle">{{comment}}</view>
+    <view class="subtitle" style="margin-top: 16rpx;">关卡：{{levelTitle}}</view>
+    <view class="subtitle">关系 {{relation}} / 体面 {{face}} / 自我 {{self}}</view>
+  </view>
+
+  <view class="card" style="margin-top: 24rpx;">
+    <view class="kicker">关键回放</view>
+    <view class="subtitle" wx:for="{{history}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+    <view class="button-primary" bindtap="backHome">回到首页</view>
+  </view>
+</view>

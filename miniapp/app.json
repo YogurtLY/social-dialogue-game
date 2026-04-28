@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/play/play",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "这话怎么回",
+    "navigationBarBackgroundColor": "#f3e7da",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3e7da",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

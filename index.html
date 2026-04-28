@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一句话，决定你是体面过关，还是当场社死。互动话术闯关原型。"
+    />
+    <title>这话怎么回</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top">这话怎么回</a>
+        <nav class="topnav">
+          <button class="topnav-link is-active" type="button" data-view="home">今日修罗场</button>
+          <button class="topnav-link" type="button" data-view="packs">题包</button>
+          <button class="topnav-link" type="button" data-view="collection">称号墙</button>
+          <button class="topnav-link" type="button" data-view="recent">最近战绩</button>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <section class="app-view is-active" data-view="home">
+        <section class="hero" id="top">
+          <div class="hero-copy surface">
+            <p class="eyebrow">互动话术闯关</p>
+            <h1>一句话，决定你是体面过关，还是当场社死。</h1>
+            <p class="hero-text">
+              一局也就两三分钟。你点进去选一句话，看场面是缓下来，还是更僵，顺手也看看自己到底是哪种回法。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" id="hero-play">开始今天这局</button>
+              <button class="secondary-button" id="hero-random">随机来一关</button>
+            </div>
+            <div class="hero-ribbon-row">
+              <span class="hero-ribbon">剧情闯关</span>
+              <span class="hero-ribbon">高压场景</span>
+              <span class="hero-ribbon">结果可分享</span>
+            </div>
+          </div>
+
+          <aside class="hero-sidebar">
+            <div class="hero-visual surface">
+              <img src="./assets/hero-illustration.svg" alt="游戏插画" />
+            </div>
+            <div class="challenge-card surface" id="challenge">
+              <p class="hero-card-label">今日修罗场</p>
+              <h2 id="featured-title"></h2>
+              <p id="featured-summary"></p>
+              <div class="tag-row" id="featured-tags"></div>
+              <button class="primary-button" id="featured-play">直接开玩</button>
+            </div>
+
+            <div class="stats-card surface">
+              <div class="stats-grid">
+                <div>
+                  <span>总局数</span>
+                  <strong id="stat-total-plays">0</strong>
+                </div>
+                <div>
+                  <span>已解锁称号</span>
+                  <strong id="stat-badges">0</strong>
+                </div>
+                <div>
+                  <span>连续天数</span>
+                  <strong id="stat-streak">0</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+        </section>
+
+        <section class="app-view" data-view="packs">
+        <div class="subnav surface">
+          <button class="subnav-link is-active" type="button" data-panel-group="packs-panel" data-panel="catalog">题包总览</button>
+          <button class="subnav-link" type="button" data-panel-group="packs-panel" data-panel="levels">当前关卡</button>
+        </div>
+        <section class="section panel-view is-active" id="packs" data-panel-group="packs-panel" data-panel="catalog">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">题包选择</p>
+              <h2>先从最容易吵起来的题材开始</h2>
+            </div>
+            <p class="section-note">现在三条线都能玩，后面继续往每条题包里补更狠的场景和更长的分支。</p>
+          </div>
+          <div class="pack-grid" id="pack-grid"></div>
+        </section>
+
+        <section class="section panel-view" data-panel-group="packs-panel" data-panel="levels">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker" id="selected-pack-kicker">当前题包</p>
+              <h2 id="selected-pack-title"></h2>
+            </div>
+            <p class="section-note" id="selected-pack-summary"></p>
+          </div>
+          <div class="level-grid" id="level-grid"></div>
+        </section>
+        </section>
+
+        <section class="app-view" data-view="play">
+        <section class="play-empty surface" id="play-empty">
+          <p class="section-kicker">对局入口</p>
+          <h2>先开一局，再回来慢慢研究你的打法</h2>
+          <p>
+            这里不会再是空白了。你可以直接开今天这局，或者从题包里挑一关进来。
+          </p>
+          <div class="mode-picker">
+            <button class="mode-chip is-active" type="button" data-mode="challenge">闯关模式</button>
+            <button class="mode-chip" type="button" data-mode="director">导演模式</button>
+            <button class="mode-chip" type="button" data-mode="chat">代入模式</button>
+          </div>
+          <p class="mode-copy" id="mode-copy">
+            闯关模式会把目标、压力和打法都亮出来，适合先玩明白。
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" id="play-empty-featured">直接开今天这局</button>
+            <button class="secondary-button" id="play-empty-packs">去题包选关</button>
+          </div>
+        </section>
+        <section class="play-area hidden" id="play-area">
+          <div class="play-header">
+            <div>
+              <p class="section-kicker">当前关卡</p>
+              <h2 id="level-title"></h2>
+              <p class="play-subtitle" id="level-intro"></p>
+              <div class="tag-row" id="level-meta-tags"></div>
+            </div>
+            <div class="meter-panel" id="meter-panel">
+              <div class="meter-row">
+                <span>关系</span>
+                <strong id="relation-value">50</strong>
+              </div>
+              <div class="meter-row">
+                <span>体面</span>
+                <strong id="face-value">50</strong>
+              </div>
+              <div class="meter-row">
+                <span>自我</span>
+                <strong id="self-value">50</strong>
+              </div>
+              <div class="meter-row meter-row-alert">
+                <span>压力值</span>
+                <strong id="pressure-value">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="mode-banner surface">
+            <div>
+              <p class="section-kicker">当前玩法</p>
+              <h3 id="mode-title">闯关模式</h3>
+            </div>
+            <div class="mode-picker mode-picker-inline">
+              <button class="mode-chip is-active" type="button" data-mode="challenge">闯关</button>
+              <button class="mode-chip" type="button" data-mode="director">导演</button>
+              <button class="mode-chip" type="button" data-mode="chat">代入</button>
+            </div>
+          </div>
+
+          <div class="subnav surface subnav-compact">
+            <button class="subnav-link is-active" type="button" data-panel-group="play-panel" data-panel="stage">对话现场</button>
+            <button class="subnav-link" type="button" data-panel-group="play-panel" data-panel="status">局势面板</button>
+          </div>
+
+          <div class="panel-view is-active" data-panel-group="play-panel" data-panel="status">
+            <div class="challenge-strip surface" id="challenge-strip">
+              <div>
+                <p class="section-kicker">本局目标</p>
+                <h3 id="challenge-title"></h3>
+                <p id="challenge-text"></p>
+              </div>
+              <div class="challenge-side">
+                <div class="pressure-track">
+                  <div class="pressure-fill" id="pressure-fill"></div>
+                </div>
+                <p class="challenge-status" id="challenge-status"></p>
+              </div>
+            </div>
+
+            <div class="memory-strip surface" id="memory-strip">
+              <div>
+                <p class="section-kicker">局势记忆</p>
+                <h3 id="memory-title"></h3>
+                <p id="memory-copy"></p>
+              </div>
+              <div class="memory-tags" id="memory-tags"></div>
+            </div>
+          </div>
+
+          <div class="progress-rail">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="panel-view" data-panel-group="play-panel" data-panel="stage">
+            <div class="scene-card surface">
+              <div class="scene-stage">
+                <div class="scene-stage-copy">
+                  <p class="scene-stage-tag" id="scene-pack-tag"></p>
+                  <h3 id="scene-stage-title"></h3>
+                  <p id="scene-stage-summary"></p>
+                  <div class="scene-cast" id="scene-cast"></div>
+                </div>
+                <div class="scene-stage-art">
+                  <img id="scene-illustration" src="" alt="场景插画" />
+                </div>
+              </div>
+              <div class="scene-meta">
+                <span id="level-progress"></span>
+                <div class="speaker-wrap">
+                  <span class="speaker-avatar" id="speaker-avatar"></span>
+                  <span class="speaker-chip" id="speaker-name"></span>
+                </div>
+              </div>
+              <div class="battle-strip" id="battle-strip">
+                <article class="battle-card">
+                  <p class="section-kicker">对方现在想干嘛</p>
+                  <h3 id="intent-title"></h3>
+                  <p id="intent-copy"></p>
+                </article>
+                <article class="battle-card">
+                  <p class="section-kicker">你这局怎么打</p>
+                  <h3 id="combo-title"></h3>
+                  <p id="combo-copy"></p>
+                </article>
+                <article class="battle-card battle-card-accent">
+                  <p class="section-kicker">这不是普通聊天</p>
+                  <h3>这是带目标的过招</h3>
+                  <p>你不是随便聊两句就完了，这局会记你前面怎么出手，也会给你不同后果。</p>
+                </article>
+              </div>
+              <p class="scene-text" id="scene-text"></p>
+              <div class="dialogue-theater">
+                <div class="dialogue-character dialogue-character-left" id="npc-panel">
+                  <div class="speech-cloud speech-cloud-left speech-cloud-active" id="npc-bubble">
+                    <p class="bubble-label">对方开口</p>
+                    <blockquote class="dialogue" id="npc-line"></blockquote>
+                  </div>
+                  <img class="character-illustration" id="npc-illustration" src="./assets/dialogue-left.svg" alt="对方人物插画" />
+                  <div class="character-note">
+                    <strong id="npc-name"></strong>
+                    <p id="npc-memory"></p>
+                  </div>
+                </div>
+                <div class="dialogue-character dialogue-character-right" id="player-panel">
+                  <div class="speech-cloud speech-cloud-right" id="player-bubble">
+                    <p class="bubble-label">你的站位</p>
+                    <blockquote class="dialogue player-stance-line" id="player-line"></blockquote>
+                  </div>
+                  <img class="character-illustration" id="player-illustration" src="./assets/dialogue-right.svg" alt="你的角色插画" />
+                  <div class="character-note character-note-right">
+                    <strong id="player-name">你</strong>
+                    <p id="player-note">这一句回完，后面这局是顺着走，还是开始拧巴，基本就定了。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="conversation-feed surface" id="conversation-feed"></div>
+              <div class="options" id="options"></div>
+            </div>
+          </div>
+
+          <div class="feedback-card surface hidden" id="feedback-card">
+            <div>
+              <p class="feedback-tag">局势反馈</p>
+              <h3 id="feedback-title"></h3>
+              <p class="feedback-quote" id="feedback-reply"></p>
+              <p id="feedback-text"></p>
+            </div>
+            <button class="secondary-button" id="next-button">继续</button>
+          </div>
+        </section>
+        </section>
+
+        <section class="app-view" data-view="result">
+        <section class="result-area hidden" id="result-area">
+          <div class="result-card surface">
+            <div class="poster-card">
+              <div class="poster-signal"></div>
+              <div class="poster-copy">
+                <p class="section-kicker">本局海报</p>
+                <h3 id="poster-title"></h3>
+                <p id="poster-subtitle"></p>
+                <div class="poster-stamp" id="poster-stamp"></div>
+              </div>
+            </div>
+            <div class="subnav surface">
+              <button class="subnav-link is-active" type="button" data-panel-group="result-panel" data-panel="overview">结果概览</button>
+              <button class="subnav-link" type="button" data-panel-group="result-panel" data-panel="analysis">复盘拆解</button>
+              <button class="subnav-link" type="button" data-panel-group="result-panel" data-panel="share">分享卡</button>
+            </div>
+
+            <div class="panel-view is-active" data-panel-group="result-panel" data-panel="overview">
+              <div class="result-banner">
+                <div>
+                  <p class="section-kicker">你的称号</p>
+                  <h2 id="result-title"></h2>
+                  <p class="result-comment" id="result-comment"></p>
+                </div>
+                <div class="result-punchline" id="result-punchline"></div>
+              </div>
+
+              <div class="result-meta-grid">
+                <article class="insight-card">
+                  <p class="section-kicker">本局评级</p>
+                  <h3 id="result-rank"></h3>
+                  <p id="result-rank-copy"></p>
+                </article>
+                <article class="insight-card">
+                  <p class="section-kicker">重玩目标</p>
+                  <h3 id="result-replay-title"></h3>
+                  <p id="result-replay-copy"></p>
+                </article>
+              </div>
+
+              <div class="insight-grid">
+                <article class="insight-card">
+                  <p class="section-kicker">解锁新回法</p>
+                  <h3 id="result-tactic-title"></h3>
+                  <p id="result-tactic-copy"></p>
+                </article>
+                <article class="insight-card">
+                  <p class="section-kicker">局面记住了什么</p>
+                  <p id="result-memory-copy"></p>
+                </article>
+              </div>
+
+              <div class="result-meters">
+                <div class="result-meter">
+                  <span>关系值</span>
+                  <strong id="result-relation"></strong>
+                </div>
+                <div class="result-meter">
+                  <span>体面值</span>
+                  <strong id="result-face"></strong>
+                </div>
+                <div class="result-meter">
+                  <span>自我值</span>
+                  <strong id="result-self"></strong>
+                </div>
+                <div class="result-meter">
+                  <span>压力值</span>
+                  <strong id="result-pressure"></strong>
+                </div>
+              </div>
+
+              <div class="ending-scene">
+                <div class="ending-orb"></div>
+                <div class="ending-copy">
+                  <p class="section-kicker">结果气质</p>
+                  <p id="ending-mood">你这局给人的感觉，不只是“会不会说话”，而是你在关系里怎么站住自己。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-view" data-panel-group="result-panel" data-panel="analysis">
+              <div class="insight-grid">
+                <article class="insight-card">
+                  <p class="section-kicker">话术侧写</p>
+                  <h3 id="result-style-title"></h3>
+                  <p id="result-style-copy"></p>
+                </article>
+                <article class="insight-card">
+                  <p class="section-kicker">数值解读</p>
+                  <div class="bar-list" id="result-bars"></div>
+                </article>
+              </div>
+
+              <div class="result-summary">
+                <h3>关键回放</h3>
+                <ul id="result-history"></ul>
+              </div>
+            </div>
+
+            <div class="panel-view" data-panel-group="result-panel" data-panel="share">
+              <div class="share-card share-card-large">
+                <div>
+                  <p class="section-kicker">可分享文案</p>
+                  <p class="share-preview" id="share-preview"></p>
+                </div>
+                <div class="share-actions">
+                  <button class="secondary-button" id="copy-share">复制文案</button>
+                  <button class="secondary-button" id="save-image">导出结果图</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="primary-button" id="retry-button">换种回法</button>
+              <button class="secondary-button" id="next-level-button">下一关</button>
+              <button class="secondary-button" id="home-button">回到选关</button>
+            </div>
+          </div>
+        </section>
+        </section>
+
+        <section class="app-view" data-view="collection">
+        <div class="subnav surface">
+          <button class="subnav-link is-active" type="button" data-panel-group="collection-panel" data-panel="badges">称号墙</button>
+          <button class="subnav-link" type="button" data-panel-group="collection-panel" data-panel="tactics">回法库</button>
+        </div>
+        <section class="section panel-view is-active" id="collection" data-panel-group="collection-panel" data-panel="badges">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">称号墙</p>
+              <h2>你现在打的是哪一种话术戏路</h2>
+            </div>
+            <p class="section-note">玩得越多，解锁越完整。</p>
+          </div>
+          <div class="badge-grid" id="badge-grid"></div>
+        </section>
+
+        <section class="section panel-view" id="arsenal" data-panel-group="collection-panel" data-panel="tactics">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">回法库</p>
+              <h2>你已经练出来的招式</h2>
+            </div>
+            <p class="section-note">这不是加数值的养成，而是你越玩越会解锁新的处理姿势。</p>
+          </div>
+          <div class="badge-grid" id="tactic-grid"></div>
+        </section>
+        </section>
+
+        <section class="app-view" data-view="recent">
+        <section class="section" id="recent">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">最近战绩</p>
+              <h2>你这几局都怎么活下来的</h2>
+            </div>
+            <p class="section-note">本地保存，方便看自己的惯性打法。</p>
+          </div>
+          <div class="recent-grid" id="recent-grid"></div>
+        </section>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-tabbar surface">
+      <button class="bottom-tab is-active" type="button" data-view="home">首页</button>
+      <button class="bottom-tab" type="button" data-view="packs">题包</button>
+      <button class="bottom-tab" type="button" data-view="play">对局</button>
+      <button class="bottom-tab" type="button" data-view="collection">称号</button>
+      <button class="bottom-tab" type="button" data-view="recent">战绩</button>
+    </nav>
+
+    <div class="toast hidden" id="toast"></div>
+    <canvas class="hidden" id="share-canvas" width="1080" height="1350"></canvas>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<svg width="720" height="520" viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="520" rx="40" fill="#F5E4D5"/>
+  <rect x="56" y="82" width="608" height="356" rx="28" fill="#FFF9F3"/>
+  <rect x="102" y="126" width="232" height="168" rx="22" fill="#E8C5AA"/>
+  <rect x="130" y="154" width="176" height="18" rx="9" fill="#9B5A33"/>
+  <rect x="130" y="186" width="128" height="14" rx="7" fill="#C17449"/>
+  <rect x="130" y="212" width="152" height="14" rx="7" fill="#D59266"/>
+  <rect x="380" y="126" width="238" height="196" rx="22" fill="#F1D5BE"/>
+  <rect x="408" y="158" width="182" height="20" rx="10" fill="#2E5361"/>
+  <rect x="408" y="194" width="150" height="14" rx="7" fill="#6C7F88"/>
+  <rect x="408" y="222" width="126" height="14" rx="7" fill="#AAB8BE"/>
+  <path d="M124 382H590" stroke="#D3B8A3" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="194" cy="382" r="36" fill="#C55333"/>
+  <circle cx="524" cy="382" r="36" fill="#264653"/>
+  <rect x="236" y="356" width="246" height="52" rx="26" fill="#FFF3E8"/>
+  <text x="359" y="389" text-anchor="middle" fill="#7D3B22" font-family="Arial, sans-serif" font-size="26">会议室修罗场</text>
+</svg>

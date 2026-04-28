@@ -1,0 +1,15 @@
+<view class="page-shell">
+  <view class="card">
+    <view class="kicker">互动话术闯关</view>
+    <view class="title">一句话，决定你是体面过关，还是当场社死。</view>
+    <view class="subtitle">微信小程序版现在已经拆成首页、闯关页、结果页三段结构。</view>
+    <view class="subtitle">已完成局数：{{progress.totalPlays}}</view>
+  </view>
+
+  <view class="card" style="margin-top: 24rpx;" wx:for="{{levels}}" wx:key="id">
+    <view class="kicker">可玩关卡</view>
+    <view style="font-size: 38rpx; font-weight: 700; margin-top: 8rpx;">{{item.title}}</view>
+    <view class="subtitle">{{item.intro}}</view>
+    <view class="button-primary" data-level-id="{{item.id}}" bindtap="goPlay">进入这关</view>
+  </view>
+</view>

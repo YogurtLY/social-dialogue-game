@@ -1,0 +1,30 @@
+<view class="page-shell" wx:if="{{level}}">
+  <view class="card">
+    <view class="kicker">{{level.title}}</view>
+    <view class="subtitle">{{level.intro}}</view>
+  </view>
+
+  <view class="card" style="margin-top: 24rpx;">
+    <view class="kicker">{{currentNode.speaker}}</view>
+    <view class="subtitle">关系 {{scores.relation}} / 体面 {{scores.face}} / 自我 {{scores.self}}</view>
+    <view class="subtitle" style="margin-top: 12rpx;">{{currentNode.sceneText}}</view>
+    <view style="margin-top: 18rpx; font-size: 40rpx; font-weight: 700; line-height: 1.45;">{{currentNode.line}}</view>
+
+    <block wx:if="{{!feedback}}">
+      <view
+        class="button-secondary"
+        wx:for="{{currentNode.options}}"
+        wx:key="text"
+        data-option-index="{{index}}"
+        bindtap="chooseOption"
+      >
+        {{item.text}}
+      </view>
+    </block>
+
+    <block wx:if="{{feedback}}">
+      <view class="subtitle" style="margin-top: 18rpx;">{{feedback}}</view>
+      <view class="button-primary" bindtap="nextStep">继续</view>
+    </block>
+  </view>
+</view>
